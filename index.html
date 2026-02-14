@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Aya 💜</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: radial-gradient(circle at bottom, #0b0c2a, #000);
+    color: white;
+    overflow-x: hidden;
+    text-align: center;
+}
+
+section {
+    padding: 80px 20px;
+}
+
+h1, h2, h3 {
+    margin-bottom: 20px;
+}
+
+/* 🌌 STARS */
+.stars {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+}
+
+.star {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: white;
+    border-radius: 50%;
+    animation: twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle {
+    from { opacity: 0.2; }
+    to { opacity: 1; }
+}
+
+/* 💌 ENVELOPE */
+#introScreen {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: black;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.envelope {
+    font-size: 80px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.envelope:hover {
+    transform: scale(1.2);
+}
+
+.hidden {
+    display: none;
+}
+
+/* 🎵 BUTTON */
+button {
+    background: #ff4d88;
+    border: none;
+    padding: 12px 25px;
+    color: white;
+    font-size: 1em;
+    border-radius: 25px;
+    cursor: pointer;
+    margin-top: 20px;
+}
+
+/* 💬 CHAT */
+.chat-container {
+    max-width: 400px;
+    margin: 0 auto;
+    background: rgba(255,255,255,0.05);
+    padding: 20px;
+    border-radius: 15px;
+}
+
+.message {
+    padding: 10px 15px;
+    margin: 10px 0;
+    border-radius: 15px;
+    max-width: 70%;
+}
+
+.her {
+    background: #333;
+    text-align: left;
+}
+
+.me {
+    background: #ff4d88;
+    margin-left: auto;
+}
+
+/* 🖼 IMAGE */
+.first-message-img {
+    width: 300px;
+    max-width: 90%;
+    margin-top: 20px;
+    border-radius: 15px;
+    box-shadow: 0 0 20px rgba(255, 77, 136, 0.6);
+}
+
+/* 🎥 VIDEOS */
+video {
+    width: 90%;
+    max-width: 500px;
+    border-radius: 15px;
+    margin: 20px;
+}
+
+/* 🎮 QUIZ */
+.question {
+    margin: 20px 0;
+}
+
+#kissSurprise {
+    margin-top: 30px;
+    animation: fadeIn 2s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.8); }
+    to { opacity: 1; transform: scale(1); }
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🎵 MUSIC -->
+<audio id="bgMusic" loop>
+  <source src="music.mp3" type="audio/mp3">
+</audio>
+
+<!-- 💌 INTRO SCREEN -->
+<div id="introScreen">
+    <p>Click the envelope 3 times to unlock my heart 💌</p>
+    <div class="envelope" onclick="openLetter()">💌</div>
+    <p id="clickCount"></p>
+</div>
+
+<div class="stars"></div>
+
+<!-- 💜 MAIN CONTENT -->
+<div id="mainContent" class="hidden">
+
+<section>
+    <h1>For Aya 🌙</h1>
+    <p style="max-width:600px;margin:auto;font-size:20px;">
+        Aya…  
+        If I had to choose one moment that changed my world,  
+        it would be the moment you walked into it.  
+        You became my favorite notification,  
+        my favorite voice,  
+        my favorite person.  
+
+        Every laugh, every game, every late night talk —  
+        they built a universe that only we understand.  
+
+        And this…  
+        is just a small galaxy made for you. 💜
+    </p>
+</section>
+
+<section>
+    <h2>Where It All Started 💬</h2>
+    <div class="chat-container">
+        <div class="message her">Hey 😊</div>
+        <div class="message me">Hey... I think I just met someone special.</div>
+        <div class="message her">Oh really? 😏</div>
+        <div class="message me">Yeah… and her name is Aya.</div>
+    </div>
+
+    <h3>Our First Message 💖</h3>
+    <img src="first-message.jpg" class="first-message-img">
+</section>
+
+<section>
+    <h2>Our First Time Playing Together 🎮</h2>
+    <video controls>
+        <source src="game1.mp4" type="video/mp4">
+    </video>
+
+    <video controls>
+        <source src="game2.mp4" type="video/mp4">
+    </video>
+</section>
+
+<section>
+    <h2>How Well Do You Know Me? 💕</h2>
+    <p>Get at least 4 correct to unlock your surprise 😏</p>
+
+    <form id="quizForm">
+
+        <div class="question">
+            <p>1. What’s my favorite thing to do with you?</p>
+            <label><input type="radio" name="q1" value="a"> Watch movies</label><br>
+            <label><input type="radio" name="q1" value="b"> Play games together</label><br>
+            <label><input type="radio" name="q1" value="c"> Go out to eat</label>
+        </div>
+
+        <div class="question">
+            <p>2. When did I start liking you?</p>
+            <label><input type="radio" name="q2" value="a"> The first time we talked</label><br>
+            <label><input type="radio" name="q2" value="b"> When you laughed</label><br>
+            <label><input type="radio" name="q2" value="c"> During our first game</label>
+        </div>
+
+        <div class="question">
+            <p>3. What makes my day instantly better?</p>
+            <label><input type="radio" name="q3" value="a"> Your voice</label><br>
+            <label><input type="radio" name="q3" value="b"> Food</label><br>
+            <label><input type="radio" name="q3" value="c"> Sleep</label>
+        </div>
+
+        <div class="question">
+            <p>4. What was I nervous about when we met?</p>
+            <label><input type="radio" name="q4" value="a"> That you wouldn’t like me</label><br>
+            <label><input type="radio" name="q4" value="b"> Being awkward</label><br>
+            <label><input type="radio" name="q4" value="c"> Nothing</label>
+        </div>
+
+        <div class="question">
+            <p>5. My favorite memory so far?</p>
+            <label><input type="radio" name="q5" value="a"> Our first message</label><br>
+            <label><input type="radio" name="q5" value="b"> Our first game</label><br>
+            <label><input type="radio" name="q5" value="c"> A random late night talk</label>
+        </div>
+
+        <div class="question">
+            <p>6. What do I secretly love most about you?</p>
+            <label><input type="radio" name="q6" value="a"> Your smile</label><br>
+            <label><input type="radio" name="q6" value="b"> Your personality</label><br>
+            <label><input type="radio" name="q6" value="c"> Everything</label>
+        </div>
+
+        <div class="question">
+            <p>7. What’s our vibe?</p>
+            <label><input type="radio" name="q7" value="a"> Chaos but cute</label><br>
+            <label><input type="radio" name="q7" value="b"> Calm and peaceful</label><br>
+            <label><input type="radio" name="q7" value="c"> Competitive gamers</label>
+        </div>
+
+        <div class="question">
+            <p>8. What do I want most with you?</p>
+            <label><input type="radio" name="q8" value="a"> More adventures</label><br>
+            <label><input type="radio" name="q8" value="b"> A peaceful future</label><br>
+            <label><input type="radio" name="q8" value="c"> Both</label>
+        </div>
+
+        <button type="button" onclick="checkQuiz()">Submit 💌</button>
+    </form>
+
+    <h3 id="scoreResult"></h3>
+
+    <div id="kissSurprise" class="hidden">
+        <h1>💋</h1>
+        <p>You unlocked your kiss 😘</p>
+    </div>
+
+</section>
+
+</div>
+
+<script>
+
+/* 🌌 STARS */
+const starsContainer = document.querySelector(".stars");
+for (let i = 0; i < 150; i++) {
+    let star = document.createElement("div");
+    star.classList.add("star");
+    star.style.top = Math.random() * 100 + "%";
+    star.style.left = Math.random() * 100 + "%";
+    star.style.animationDuration = (Math.random() * 2 + 1) + "s";
+    starsContainer.appendChild(star);
+}
+
+/* 💌 ENVELOPE LOGIC */
+let clicks = 0;
+function openLetter() {
+    clicks++;
+    document.getElementById("clickCount").innerText = "Unlocking... " + clicks + "/3";
+
+    if (clicks >= 3) {
+        document.getElementById("introScreen").style.display = "none";
+        document.getElementById("mainContent").classList.remove("hidden");
+        document.getElementById("bgMusic").play();
+    }
+}
+
+/* 🎮 QUIZ */
+function checkQuiz() {
+    let score = 0;
+
+    const answers = {
+        q1: "b",
+        q2: "a",
+        q3: "a",
+        q4: "a",
+        q5: "b",
+        q6: "c",
+        q7: "a",
+        q8: "c"
+    };
+
+    for (let key in answers) {
+        let selected = document.querySelector('input[name="' + key + '"]:checked');
+        if (selected && selected.value === answers[key]) {
+            score++;
+        }
+    }
+
+    document.getElementById("scoreResult").innerHTML =
+        "You got " + score + " out of 8 correct 💕";
+
+    if (score >= 4) {
+        document.getElementById("kissSurprise").classList.remove("hidden");
+    }
+}
+
+</script>
+
+</body>
+</html>
